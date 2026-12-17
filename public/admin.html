@@ -9,13 +9,11 @@
 body.dark { --bg:#0f172a; --side:#1e293b; --card:#1e293b; --txt:#f1f5f9; --sub:#94a3b8; --brd:#334155; --act-bg:rgba(16,185,129,0.15); --act-txt:#34d399; --hov:#273549; }
 * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
 body { background:var(--bg); color:var(--txt); min-height:100vh; }
-/* Login Screen */
 #loginScreen { display:flex; align-items:center; justify-content:center; min-height:100vh; padding:16px; }
 .login-box { background:var(--card); border:1px solid var(--brd); border-radius:14px; padding:28px; width:100%; max-width:360px; text-align:center; }
 .login-box input { width:100%; padding:10px 12px; margin:16px 0 12px; border-radius:8px; border:1px solid var(--brd); background:var(--bg); color:var(--txt); outline:none; }
-/* Dashboard Layout */
 #appScreen { display:none; min-height:100vh; }
-.sidebar { width:250px; background:var(--side); border-right:1px solid var(--brd); padding:20px 14px; flex-shrink:0; }
+.sidebar { width:240px; background:var(--side); border-right:1px solid var(--brd); padding:20px 14px; flex-shrink:0; }
 .brand { display:flex; align-items:center; gap:10px; padding-bottom:18px; border-bottom:1px solid var(--brd); margin-bottom:18px; }
 .logo { width:36px; height:36px; border-radius:50%; background:#0284c7; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; }
 .brand h2 { font-size:14px; } .brand span { font-size:10px; color:var(--sub); letter-spacing:1px; }
@@ -27,18 +25,18 @@ body { background:var(--bg); color:var(--txt); min-height:100vh; }
 .top { background:var(--card); border-bottom:1px solid var(--brd); padding:16px 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
 .top h1 { font-size:18px; } .top p { font-size:12px; color:var(--sub); margin-top:2px; }
 .top-r { display:flex; align-items:center; gap:12px; }
-select, .btn { padding:7px 14px; border-radius:8px; border:1px solid var(--brd); background:var(--card); color:var(--txt); font-size:13px; cursor:pointer; font-weight:600; }
+.btn { padding:7px 14px; border-radius:8px; border:1px solid var(--brd); background:var(--card); color:var(--txt); font-size:13px; cursor:pointer; font-weight:600; }
 .btn-green { background:#059669; color:#fff; border-color:#059669; }
 .wrap { padding:24px 28px; max-width:1200px; width:100%; }
 .bar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
-.search { padding:8px 14px; border-radius:8px; border:1px solid var(--brd); background:var(--card); color:var(--txt); width:280px; font-size:13px; outline:none; }
+.search { padding:8px 14px; border-radius:8px; border:1px solid var(--brd); background:var(--card); color:var(--txt); width:260px; font-size:13px; outline:none; }
 .badge { background:#ccfbf1; color:#0f766e; padding:4px 10px; border-radius:99px; font-size:12px; font-weight:700; margin-left:8px; }
 .card { background:var(--card); border:1px solid var(--brd); border-radius:12px; overflow:hidden; }
 table { width:100%; border-collapse:collapse; text-align:left; }
 th { padding:12px 18px; font-size:11px; color:var(--sub); border-bottom:1px solid var(--brd); background:var(--bg); }
 td { padding:13px 18px; font-size:14px; border-bottom:1px solid var(--brd); }
 tr:hover { background:var(--hov); }
-.btn-sm { padding:4px 10px; border-radius:6px; font-size:12px; border:1px solid var(--border-color); background:var(--card); color:var(--txt); cursor:pointer; margin-left:4px; border:1px solid var(--brd); }
+.btn-sm { padding:4px 10px; border-radius:6px; font-size:12px; border:1px solid var(--brd); background:var(--card); color:var(--txt); cursor:pointer; margin-left:4px; }
 .btn-del { color:#ef4444; border-color:rgba(239,68,68,0.4); }
 .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center; padding:16px; z-index:50; }
 .mbox { background:var(--card); border:1px solid var(--brd); border-radius:12px; width:100%; max-width:460px; padding:22px; }
@@ -47,7 +45,6 @@ tr:hover { background:var(--hov); }
 </head>
 <body>
 
-<!-- LAYAR LOGIN ADMIN -->
 <div id="loginScreen">
   <div class="login-box">
     <div class="logo" style="margin:0 auto 12px">PM</div>
@@ -59,27 +56,20 @@ tr:hover { background:var(--hov); }
   </div>
 </div>
 
-<!-- DASHBOARD UTAMA -->
 <div id="appScreen">
   <aside class="sidebar">
-    <div class="brand">
-      <div class="logo">PM</div>
-      <div><h2>Portal Media Info</h2><span>ADMINISTRASI</span></div>
-    </div>
+    <div class="brand"><div class="logo">PM</div><div><h2>Portal Media Info</h2><span>ADMINISTRASI</span></div></div>
     <div class="lbl">Konten</div>
     <div class="item active" onclick="nav(this,'Artikel & Berita')">📄 Artikel & Berita</div>
     <div class="item" onclick="nav(this,'Pengumuman')">📢 Pengumuman</div>
     <a href="/" target="_blank" class="item">🌐 Lihat Halaman Client ↗</a>
     <div class="lbl">Sistem</div>
-    <div class="item" onclick="logout()" style="color:#ef4444">🚪 Keluar (Logout)</div>
+    <div class="item" onclick="logout()" style="color:#ef4444">🚪 Keluar</div>
   </aside>
 
   <div class="main">
     <header class="top">
-      <div>
-        <h1 id="pageTitle">Artikel & Berita</h1>
-        <p>Tersambung langsung ke database Cloudflare D1.</p>
-      </div>
+      <div><h1 id="pageTitle">Artikel & Berita</h1><p>Tersambung langsung ke database Cloudflare D1.</p></div>
       <div class="top-r">
         <button class="btn" onclick="document.body.classList.toggle('dark')">🌙</button>
         <span style="font-size:13px;font-weight:600">👤 Admin Utama</span>
@@ -89,27 +79,21 @@ tr:hover { background:var(--hov); }
     <div class="wrap">
       <div class="bar">
         <div>
-          <input type="text" class="search" id="q" onkeyup="render()" placeholder="🔍 Cari judul atau kategori...">
+          <input type="text" class="search" id="q" onkeyup="render()" placeholder="🔍 Cari judul...">
           <span class="badge" id="countBadge">0 Data</span>
         </div>
         <button class="btn btn-green" onclick="openForm()">+ Artikel Baru</button>
       </div>
-
       <div class="card">
         <table>
-          <thead>
-            <tr><th style="width:55px">NO.</th><th>JUDUL INFORMASI</th><th>KATEGORI</th><th>TANGGAL</th><th style="text-align:right">AKSI</th></tr>
-          </thead>
-          <tbody id="tbody">
-            <tr><td colspan="5" style="text-align:center;color:var(--sub)">Memuat data dari database...</td></tr>
-          </tbody>
+          <thead><tr><th style="width:55px">NO.</th><th>JUDUL INFORMASI</th><th>KATEGORI</th><th>TANGGAL</th><th style="text-align:right">AKSI</th></tr></thead>
+          <tbody id="tbody"><tr><td colspan="5" style="text-align:center;color:var(--sub)">Memuat data...</td></tr></tbody>
         </table>
       </div>
     </div>
   </div>
 </div>
 
-<!-- MODAL TAMBAH / EDIT -->
 <div class="modal" id="modal">
   <div class="mbox">
     <h3 id="mTitle" style="margin-bottom:14px">Publikasikan Konten Baru</h3>
@@ -117,11 +101,7 @@ tr:hover { background:var(--hov); }
     <label style="font-size:12px;font-weight:600">Judul Informasi</label>
     <input type="text" id="fTitle" placeholder="Masukkan judul...">
     <label style="font-size:12px;font-weight:600">Kategori</label>
-    <select id="fCat">
-      <option value="Berita">Berita</option>
-      <option value="Pengumuman">Pengumuman</option>
-      <option value="Kegiatan">Kegiatan</option>
-    </select>
+    <select id="fCat"><option value="Berita">Berita</option><option value="Pengumuman">Pengumuman</option><option value="Kegiatan">Kegiatan</option></select>
     <label style="font-size:12px;font-weight:600">Isi Konten</label>
     <textarea id="fBody" rows="5" placeholder="Tulis paragraf informasi..."></textarea>
     <div style="text-align:right">
@@ -134,7 +114,6 @@ tr:hover { background:var(--hov); }
 <script>
 let data = [];
 let adminPass = sessionStorage.getItem('admin_pass') || '';
-
 if (adminPass) showApp();
 
 function login() {
@@ -145,10 +124,7 @@ function login() {
   showApp();
 }
 
-function logout() {
-  sessionStorage.removeItem('admin_pass');
-  location.reload();
-}
+function logout() { sessionStorage.removeItem('admin_pass'); location.reload(); }
 
 function showApp() {
   document.getElementById('loginScreen').style.display = 'none';
@@ -159,11 +135,13 @@ function showApp() {
 async function loadData() {
   try {
     const res = await fetch('/api/articles');
-    data = await res.json();
+    const json = await res.json();
+    if (!res.ok) return alert('Error Database D1: ' + (json.error || 'Tabel belum dibuat'));
+    data = json;
     document.getElementById('countBadge').innerText = data.length + ' Data';
     render();
   } catch (e) {
-    alert('Gagal memuat data dari server D1.');
+    alert('Gagal terhubung ke API.');
   }
 }
 
@@ -197,3 +175,7 @@ function nav(el, title) {
 }
 
 function openForm() {
+  document.getElementById('editId').value = '';
+  document.getElementById('mTitle').innerText = 'Publikasikan Konten Baru';
+  document.getElementById('fTitle').value = '';
+  document.getElementById('fBody').value = '';
