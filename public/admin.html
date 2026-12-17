@@ -29,14 +29,14 @@ th { font-size:11px; color:var(--sub); background:var(--bg); }
 <body>
 
 <div id="loginBox">
-  <div class="box">
+  <form class="box" onsubmit="event.preventDefault(); masuk();">
     <div class="logo">PM</div>
     <h2 style="font-size:18px">Login Administrator</h2>
-    <p style="font-size:12px;color:var(--sub);margin:4px 0 10px">Password: <b>admin123</b></p>
-    <input type="password" id="pwd" placeholder="Masukkan kata sandi..." onkeyup="if(event.key==='Enter')masuk()">
-    <button class="btn btn-g" style="width:100%;padding:10px" onclick="masuk()">Masuk ke Dashboard</button>
+    <p style="font-size:12px;color:var(--sub);margin:4px 0 10px">Password bawaan: <b>admin123</b></p>
+    <input type="password" id="pwd" placeholder="Masukkan kata sandi..." required>
+    <button type="submit" id="btnLogin" class="btn btn-g" style="width:100%;padding:10px">Masuk ke Dashboard</button>
     <a href="/" style="display:block;margin-top:14px;font-size:12px;color:var(--sub);text-decoration:none">← Kembali ke Halaman Pembaca</a>
-  </div>
+  </form>
 </div>
 
 <div id="dashBox">
@@ -80,12 +80,28 @@ let list = [];
 let pass = sessionStorage.getItem('p') || '';
 if (pass) tampilDash();
 
-function masuk() {
+async function masuk() {
   const v = document.getElementById('pwd').value.trim();
+  const btn = document.getElementById('btnLogin');
   if (!v) return alert('Ketik password dulu!');
-  pass = v;
-  sessionStorage.setItem('p', v);
-  tampilDash();
+  btn.innerText = 'Memeriksa...';
+  try {
+    const cek = await fetch('/api/articles', {
+      method: 'DELETE',
+      headers: { 'Authorization': v }
+    });
+    btn.innerText = 'Masuk ke Dashboard';
+    if (cek.status === 401) {
+      alert('Password salah! Gunakan: admin123');
+      return;
+    }
+    pass = v;
+    sessionStorage.setItem('p', v);
+    tampilDash();
+  } catch (e) {
+    btn.innerText = 'Masuk ke Dashboard';
+    alert('Gagal terhubung ke server Cloudflare.');
+  }
 }
 
 function keluar() {
