@@ -217,3 +217,32 @@ function renderReader() {
   const area = document.getElementById('readerArea');
   const art = articles.find(x => x.id === activeId);
   if (!art) {
+    area.innerHTML = '<p style="text-align:center;color:var(--text-sub);margin-top:60px">Belum ada informasi untuk ditampilkan.</p>';
+    return;
+  }
+  const idx = articles.findIndex(x => x.id === art.id) + 1;
+  const isFav = favs.includes(art.id);
+  const imgHtml = art.image ? `<img src="${art.image}" class="art-img" alt="${art.title}">` : '';
+
+  area.innerHTML = `
+    <div class="cat-label">${art.category} • NO. ${idx}</div>
+    <h2 class="art-title">${art.title.toUpperCase()}</h2>
+    <div class="art-tools">
+      <span>Diterbitkan pada ${art.date}</span>
+      <div class="tool-icons">
+        <button onclick="toggleFav(event, ${art.id})" title="Simpan Favorit">${isFav ? '★' : '☆'}</button>
+        <button onclick="copyText()" title="Salin Teks">📋</button>
+        <button onclick="window.print()" title="Cetak Halaman">🖨️</button>
+      </div>
+    </div>
+    ${imgHtml}
+    <div class="art-body" id="artBodyText" style="font-size:${fontSize}px">${art.content}</div>
+    <div class="highlight-box">
+      <strong>Catatan Publikasi:</strong> Informasi ini diterbitkan secara resmi melalui Portal Media Informasi dan dapat dibagikan untuk kepentingan publik.
+    </div>`;
+}
+
+init();
+</script>
+</body>
+</html>
