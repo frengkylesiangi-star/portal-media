@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Media Informasi</title>
+<style>
+:root { --bg:#f8fafc; --side:#fff; --card:#fff; --txt:#1e293b; --sub:#64748b; --brd:#e2e8f0; --act-bg:#ecfdf5; --act-txt:#059669; --hov:#f1f5f9; }
+body.dark { --bg:#0f172a; --side:#1e293b; --card:#1e293b; --txt:#f1f5f9; --sub:#94a3b8; --brd:#334155; --act-bg:rgba(16,185,129,0.15); --act-txt:#34d399; --hov:#273549; }
+* { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
+body { background:var(--bg); color:var(--txt); display:flex; min-height:100vh; }
+.sidebar { width:250px; background:var(--side); border-right:1px solid var(--brd); padding:20px 14px; flex-shrink:0; }
+.brand { display:flex; align-items:center; gap:10px; padding-bottom:18px; border-bottom:1px solid var(--brd); margin-bottom:18px; }
+.logo { width:36px; height:36px; border-radius:50%; background:#0284c7; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; }
+.brand h2 { font-size:14px; } .brand span { font-size:10px; color:var(--sub); letter-spacing:1px; }
+.lbl { font-size:11px; font-weight:700; color:var(--sub); margin:16px 10px 6px; text-transform:uppercase; }
+.item { display:block; padding:9px 12px; border-radius:8px; color:var(--sub); font-size:14px; cursor:pointer; margin-bottom:3px; font-weight:500; }
+.item:hover { background:var(--hov); color:var(--txt); }
+.item.active { background:var(--act-bg); color:var(--act-txt); font-weight:600; }
+.main { flex:1; display:flex; flex-direction:column; overflow-x:hidden; }
+.top { background:var(--card); border-bottom:1px solid var(--brd); padding:16px 28px; display:flex; justify-content:space-between; align-items:center; }
+.top h1 { font-size:18px; } .top p { font-size:12px; color:var(--sub); margin-top:2px; }
+.top-r { display:flex; align-items:center; gap:12px; }
+select, .btn { padding:7px 14px; border-radius:8px; border:1px solid var(--brd); background:var(--card); color:var(--txt); font-size:13px; cursor:pointer; font-weight:600; }
+.btn-green { background:#059669; color:#fff; border-color:#059669; }
+.wrap { padding:24px 28px; max-width:1200px; width:100%; }
+.bar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
+.search { padding:8px 14px; border-radius:8px; border:1px solid var(--brd); background:var(--card); color:var(--txt); width:300px; font-size:13px; outline:none; }
+.badge { background:#ccfbf1; color:#0f766e; padding:4px 10px; border-radius:99px; font-size:12px; font-weight:700; margin-left:8px; }
+.card { background:var(--card); border:1px solid var(--brd); border-radius:12px; overflow:hidden; }
+table { width:100%; border-collapse:collapse; text-align:left; }
+th { padding:12px 18px; font-size:11px; color:var(--sub); border-bottom:1px solid var(--brd); background:var(--bg); }
+td { padding:13px 18px; font-size:14px; border-bottom:1px solid var(--brd); }
+tr:hover { background:var(--hov); }
+.btn-sm { padding:4px 10px; border-radius:6px; font-size:12px; border:1px solid var(--brd); background:var(--card); color:var(--txt); cursor:pointer; margin-left:4px; }
+.btn-del { color:#ef4444; border-color:rgba(239,68,68,0.4); }
+.modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center; padding:16px; }
+.mbox { background:var(--card); border:1px solid var(--brd); border-radius:12px; width:100%; max-width:440px; padding:20px; }
+.mbox input, .mbox textarea { width:100%; padding:9px; margin:6px 0 14px; border-radius:8px; border:1px solid var(--brd); background:var(--bg); color:var(--txt); }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">PM</div>
+    <div><h2>Portal Media Info</h2><span>ADMINISTRASI</span></div>
+  </div>
+  <div class="lbl">Konten</div>
+  <div class="item" onclick="nav(this,'Dashboard')">📊 Dashboard</div>
+  <div class="item active" onclick="nav(this,'Artikel & Berita')">📄 Artikel & Berita</div>
+  <div class="item" onclick="nav(this,'Halaman Statis')">📑 Halaman Statis</div>
+  <div class="item" onclick="nav(this,'Pengumuman')">📢 Pengumuman</div>
+  <div class="lbl">Pengguna</div>
+  <div class="item" onclick="nav(this,'Anggota')">👥 Anggota</div>
+  <div class="item" onclick="nav(this,'Administrator')">🛡️ Administrator</div>
+  <div class="lbl">Sistem</div>
+  <div class="item" onclick="nav(this,'Pengaturan')">⚙️ Pengaturan</div>
+  <div class="item" onclick="nav(this,'Versi Aplikasi')">📱 Versi Aplikasi</div>
+</aside>
+
+<div class="main">
+  <header class="top">
+    <div>
+      <h1 id="pageTitle">Artikel & Berita</h1>
+      <p>Perubahan yang diterbitkan akan langsung tersinkronisasi ke halaman pembaca (Client).</p>
+    </div>
+    <div class="top-r">
+      <select><option>Indonesia</option><option>Tetum</option><option>English</option></select>
+      <button class="btn" onclick="document.body.classList.toggle('dark')" id="tBtn">🌙</button>
+      <span style="font-size:13px;font-weight:600">👤 Admin Utama</span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="bar">
+      <div>
+        <input type="text" class="search" id="q" onkeyup="render()" placeholder="🔍 Cari nomor atau judul artikel...">
+        <span class="badge" id="ver">v26</span>
+      </div>
+      <div>
+        <button class="btn btn-green" onclick="openForm()">+ Artikel Baru</button>
+        <button class="btn" onclick="openForm()">Halaman Baru</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th style="width:60px">NO.</th><th>JUDUL INFORMASI</th><th>PARAGRAF</th><th>BARIS</th><th style="text-align:right">AKSI</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <h3 id="mTitle" style="margin-bottom:14px">Artikel Baru</h3>
+    <input type="hidden" id="idx" value="-1">
+    <label style="font-size:12px;font-weight:600">Judul Informasi</label>
+    <input type="text" id="fTitle" placeholder="Masukkan judul...">
+    <label style="font-size:12px;font-weight:600">Isi Konten</label>
+    <textarea id="fBody" rows="5" placeholder="Tulis isi artikel..."></textarea>
+    <div style="text-align:right">
+      <button class="btn" onclick="closeForm()">Batal</button>
+      <button class="btn btn-green" onclick="save()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let data = [
+  { t: "Perkembangan Teknologi Cloud di Timor-Leste", c: "Paragraf pertama.\nBaris kedua.\n\nParagraf kedua." },
+  { t: "Panduan Membangun Portal Berita Modern", c: "Desain bersih dan cepat.\n\nGunakan Cloudflare." },
+  { t: "Strategi Digitalisasi UMKM Lokal", c: "Jangkau pasar luas.\n\nRamah perangkat seluler." },
+  { t: "Jadwal Kegiatan Komunitas Pengembang Web", c: "Pertemuan rutin akhir pekan." },
+  { t: "Tips Keamanan Akun Admin Website", c: "Gunakan kata sandi kuat.\nAktifkan 2FA." }
+];
+let v = 26;
+
+function render() {
+  const tb = document.getElementById('tbody');
+  const q = document.getElementById('q').value.toLowerCase();
+  tb.innerHTML = '';
+  data.forEach((d, i) => {
+    if (!String(i+1).includes(q) && !d.t.toLowerCase().includes(q)) return;
+    const p = d.c.trim().split(/\n\s*\n/).filter(Boolean).length || 1;
+    const l = d.c.trim().split(/\n/).filter(Boolean).length || 1;
+    tb.innerHTML += `<tr>
+      <td style="color:var(--sub)">${i+1}</td>
+      <td style="font-weight:600">${d.t}</td>
+      <td style="color:var(--sub)">${p}</td>
+      <td style="color:var(--sub)">${l}</td>
+      <td style="text-align:right">
+        <button class="btn-sm" onclick="edit(${i})">Edit</button>
+        <button class="btn-sm btn-del" onclick="del(${i})">Hapus</button>
+      </td>
+    </tr>`;
+  });
+}
+
+function nav(el, title) {
+  document.querySelectorAll('.item').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('pageTitle').innerText = title;
+}
+
+function openForm() {
+  document.getElementById('idx').value = -1;
+  document.getElementById('mTitle').innerText = 'Publikasikan Konten Baru';
+  document.getElementById('fTitle').value = '';
+  document.getElementById('fBody').value = '';
+  document.getElementById('modal').style.display = 'flex';
+}
+
+function edit(i) {
+  document.getElementById('idx').value = i;
+  document.getElementById('mTitle').innerText = 'Edit Konten';
+  document.getElementById('fTitle').value = data[i].t;
+  document.getElementById('fBody').value = data[i].c;
+  document.getElementById('modal').style.display = 'flex';
+}
+
+function closeForm() { document.getElementById('modal').style.display = 'none'; }
+
+function save() {
+  const t = document.getElementById('fTitle').value.trim();
+  const c = document.getElementById('fBody').value.trim();
+  const i = parseInt(document.getElementById('idx').value);
+  if (!t || !c) return alert('Isi judul dan konten!');
+  if (i === -1) data.unshift({ t, c }); else data[i] = { t, c };
+  document.getElementById('ver').innerText = 'v' + (++v);
+  closeForm(); render();
+}
+
+function del(i) {
+  if (confirm('Hapus "' + data[i].t + '"?')) {
+    data.splice(i, 1);
+    document.getElementById('ver').innerText = 'v' + (++v);
+    render();
+  }
+}
+
+render();
+</script>
+</body>
+</html>
