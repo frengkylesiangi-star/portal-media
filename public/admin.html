@@ -3,179 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Dashboard — Media Informasi</title>
+<title>Admin — Portal Media Info</title>
 <style>
-:root { --bg:#f8fafc; --side:#fff; --card:#fff; --txt:#1e293b; --sub:#64748b; --brd:#e2e8f0; --act-bg:#ecfdf5; --act-txt:#059669; --hov:#f1f5f9; }
-body.dark { --bg:#0f172a; --side:#1e293b; --card:#1e293b; --txt:#f1f5f9; --sub:#94a3b8; --brd:#334155; --act-bg:rgba(16,185,129,0.15); --act-txt:#34d399; --hov:#273549; }
+:root { --bg:#f8fafc; --card:#fff; --txt:#1e293b; --sub:#64748b; --brd:#e2e8f0; --acc:#059669; }
 * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
 body { background:var(--bg); color:var(--txt); min-height:100vh; }
-#loginScreen { display:flex; align-items:center; justify-content:center; min-height:100vh; padding:16px; }
-.login-box { background:var(--card); border:1px solid var(--brd); border-radius:14px; padding:28px; width:100%; max-width:360px; text-align:center; }
-.login-box input { width:100%; padding:10px 12px; margin:16px 0 12px; border-radius:8px; border:1px solid var(--brd); background:var(--bg); color:var(--txt); outline:none; }
-#appScreen { display:none; min-height:100vh; }
-.sidebar { width:240px; background:var(--side); border-right:1px solid var(--brd); padding:20px 14px; flex-shrink:0; }
-.brand { display:flex; align-items:center; gap:10px; padding-bottom:18px; border-bottom:1px solid var(--brd); margin-bottom:18px; }
-.logo { width:36px; height:36px; border-radius:50%; background:#0284c7; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; }
-.brand h2 { font-size:14px; } .brand span { font-size:10px; color:var(--sub); letter-spacing:1px; }
-.lbl { font-size:11px; font-weight:700; color:var(--sub); margin:16px 10px 6px; text-transform:uppercase; }
-.item { display:block; padding:9px 12px; border-radius:8px; color:var(--sub); font-size:14px; cursor:pointer; margin-bottom:3px; font-weight:500; text-decoration:none; }
-.item:hover { background:var(--hov); color:var(--txt); }
-.item.active { background:var(--act-bg); color:var(--act-txt); font-weight:600; }
-.main { flex:1; display:flex; flex-direction:column; overflow-x:hidden; }
-.top { background:var(--card); border-bottom:1px solid var(--brd); padding:16px 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
-.top h1 { font-size:18px; } .top p { font-size:12px; color:var(--sub); margin-top:2px; }
-.top-r { display:flex; align-items:center; gap:12px; }
-.btn { padding:7px 14px; border-radius:8px; border:1px solid var(--brd); background:var(--card); color:var(--txt); font-size:13px; cursor:pointer; font-weight:600; }
-.btn-green { background:#059669; color:#fff; border-color:#059669; }
-.wrap { padding:24px 28px; max-width:1200px; width:100%; }
-.bar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
-.search { padding:8px 14px; border-radius:8px; border:1px solid var(--brd); background:var(--card); color:var(--txt); width:260px; font-size:13px; outline:none; }
-.badge { background:#ccfbf1; color:#0f766e; padding:4px 10px; border-radius:99px; font-size:12px; font-weight:700; margin-left:8px; }
+#loginBox { display:flex; align-items:center; justify-content:center; min-height:100vh; padding:16px; }
+.box { background:var(--card); border:1px solid var(--brd); border-radius:14px; padding:28px; width:100%; max-width:360px; text-align:center; }
+.logo { width:38px; height:38px; border-radius:50%; background:#0284c7; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; margin:0 auto 12px; }
+input, select, textarea { width:100%; padding:10px 12px; margin:8px 0 14px; border-radius:8px; border:1px solid var(--brd); background:var(--bg); color:var(--txt); font-size:14px; }
+.btn { padding:9px 16px; border-radius:8px; border:1px solid var(--brd); background:var(--card); font-weight:600; cursor:pointer; font-size:13px; }
+.btn-g { background:var(--acc); color:#fff; border-color:var(--acc); }
+#dashBox { display:none; }
+header { background:var(--card); border-bottom:1px solid var(--brd); padding:16px 28px; display:flex; justify-content:space-between; align-items:center; }
+.wrap { max-width:1000px; margin:24px auto; padding:0 20px; }
+.bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:10px; }
 .card { background:var(--card); border:1px solid var(--brd); border-radius:12px; overflow:hidden; }
 table { width:100%; border-collapse:collapse; text-align:left; }
-th { padding:12px 18px; font-size:11px; color:var(--sub); border-bottom:1px solid var(--brd); background:var(--bg); }
-td { padding:13px 18px; font-size:14px; border-bottom:1px solid var(--brd); }
-tr:hover { background:var(--hov); }
-.btn-sm { padding:4px 10px; border-radius:6px; font-size:12px; border:1px solid var(--brd); background:var(--card); color:var(--txt); cursor:pointer; margin-left:4px; }
-.btn-del { color:#ef4444; border-color:rgba(239,68,68,0.4); }
-.modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center; padding:16px; z-index:50; }
-.mbox { background:var(--card); border:1px solid var(--brd); border-radius:12px; width:100%; max-width:460px; padding:22px; }
-.mbox input, .mbox select, .mbox textarea { width:100%; padding:9px 11px; margin:6px 0 14px; border-radius:8px; border:1px solid var(--brd); background:var(--bg); color:var(--txt); font-size:14px; }
+th, td { padding:12px 16px; border-bottom:1px solid var(--brd); font-size:14px; }
+th { font-size:11px; color:var(--sub); background:var(--bg); }
+.modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center; padding:16px; }
+.mbox { background:var(--card); border-radius:12px; padding:22px; width:100%; max-width:450px; }
 </style>
 </head>
 <body>
 
-<div id="loginScreen">
-  <div class="login-box">
-    <div class="logo" style="margin:0 auto 12px">PM</div>
+<div id="loginBox">
+  <div class="box">
+    <div class="logo">PM</div>
     <h2 style="font-size:18px">Login Administrator</h2>
-    <p style="font-size:12px;color:var(--sub);margin-top:4px">Password bawaan: <b>admin123</b></p>
-    <input type="password" id="passInput" placeholder="Masukkan kata sandi..." onkeyup="if(event.key==='Enter')login()">
-    <button class="btn btn-green" style="width:100%;padding:10px" onclick="login()">Masuk ke Dashboard</button>
+    <p style="font-size:12px;color:var(--sub);margin:4px 0 10px">Password: <b>admin123</b></p>
+    <input type="password" id="pwd" placeholder="Masukkan kata sandi..." onkeyup="if(event.key==='Enter')masuk()">
+    <button class="btn btn-g" style="width:100%;padding:10px" onclick="masuk()">Masuk ke Dashboard</button>
     <a href="/" style="display:block;margin-top:14px;font-size:12px;color:var(--sub);text-decoration:none">← Kembali ke Halaman Pembaca</a>
   </div>
 </div>
 
-<div id="appScreen">
-  <aside class="sidebar">
-    <div class="brand"><div class="logo">PM</div><div><h2>Portal Media Info</h2><span>ADMINISTRASI</span></div></div>
-    <div class="lbl">Konten</div>
-    <div class="item active" onclick="nav(this,'Artikel & Berita')">📄 Artikel & Berita</div>
-    <div class="item" onclick="nav(this,'Pengumuman')">📢 Pengumuman</div>
-    <a href="/" target="_blank" class="item">🌐 Lihat Halaman Client ↗</a>
-    <div class="lbl">Sistem</div>
-    <div class="item" onclick="logout()" style="color:#ef4444">🚪 Keluar</div>
-  </aside>
-
-  <div class="main">
-    <header class="top">
-      <div><h1 id="pageTitle">Artikel & Berita</h1><p>Tersambung langsung ke database Cloudflare D1.</p></div>
-      <div class="top-r">
-        <button class="btn" onclick="document.body.classList.toggle('dark')">🌙</button>
-        <span style="font-size:13px;font-weight:600">👤 Admin Utama</span>
-      </div>
-    </header>
-
-    <div class="wrap">
-      <div class="bar">
-        <div>
-          <input type="text" class="search" id="q" onkeyup="render()" placeholder="🔍 Cari judul...">
-          <span class="badge" id="countBadge">0 Data</span>
-        </div>
-        <button class="btn btn-green" onclick="openForm()">+ Artikel Baru</button>
-      </div>
-      <div class="card">
-        <table>
-          <thead><tr><th style="width:55px">NO.</th><th>JUDUL INFORMASI</th><th>KATEGORI</th><th>TANGGAL</th><th style="text-align:right">AKSI</th></tr></thead>
-          <tbody id="tbody"><tr><td colspan="5" style="text-align:center;color:var(--sub)">Memuat data...</td></tr></tbody>
-        </table>
-      </div>
+<div id="dashBox">
+  <header>
+    <div style="display:flex;align-items:center;gap:10px;font-weight:700"><div class="logo" style="margin:0;width:32px;height:32px;font-size:13px">PM</div> Dashboard Admin</div>
+    <div>
+      <a href="/" target="_blank" class="btn" style="text-decoration:none;color:var(--txt);margin-right:6px">Lihat Client ↗</a>
+      <button class="btn" style="color:#ef4444" onclick="keluar()">Keluar</button>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="bar">
+      <b id="total">0 Artikel</b>
+      <button class="btn btn-g" onclick="bukaForm()">+ Artikel Baru</button>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>NO</th><th>JUDUL</th><th>KATEGORI</th><th>TANGGAL</th><th style="text-align:right">AKSI</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
     </div>
   </div>
 </div>
 
-<div class="modal" id="modal">
+<div class="modal" id="mdl">
   <div class="mbox">
-    <h3 id="mTitle" style="margin-bottom:14px">Publikasikan Konten Baru</h3>
-    <input type="hidden" id="editId" value="">
-    <label style="font-size:12px;font-weight:600">Judul Informasi</label>
-    <input type="text" id="fTitle" placeholder="Masukkan judul...">
-    <label style="font-size:12px;font-weight:600">Kategori</label>
-    <select id="fCat"><option value="Berita">Berita</option><option value="Pengumuman">Pengumuman</option><option value="Kegiatan">Kegiatan</option></select>
-    <label style="font-size:12px;font-weight:600">Isi Konten</label>
-    <textarea id="fBody" rows="5" placeholder="Tulis paragraf informasi..."></textarea>
+    <h3 id="mTitle" style="margin-bottom:12px">Artikel Baru</h3>
+    <input type="hidden" id="eid">
+    <input type="text" id="ft" placeholder="Judul Informasi">
+    <select id="fc"><option>Berita</option><option>Pengumuman</option><option>Kegiatan</option></select>
+    <textarea id="fb" rows="5" placeholder="Isi konten..."></textarea>
     <div style="text-align:right">
-      <button class="btn" onclick="closeForm()">Batal</button>
-      <button class="btn btn-green" id="saveBtn" onclick="save()">Simpan & Terbitkan</button>
+      <button class="btn" onclick="tutupForm()">Batal</button>
+      <button class="btn btn-g" id="sBtn" onclick="simpan()">Simpan & Terbitkan</button>
     </div>
   </div>
 </div>
 
 <script>
-let data = [];
-let adminPass = sessionStorage.getItem('admin_pass') || '';
-if (adminPass) showApp();
+let list = [];
+let pass = sessionStorage.getItem('p') || '';
+if (pass) tampilDash();
 
-function login() {
-  const p = document.getElementById('passInput').value.trim();
-  if (!p) return alert('Masukkan password!');
-  adminPass = p;
-  sessionStorage.setItem('admin_pass', p);
-  showApp();
+function masuk() {
+  const v = document.getElementById('pwd').value.trim();
+  if (!v) return alert('Ketik password dulu!');
+  pass = v;
+  sessionStorage.setItem('p', v);
+  tampilDash();
 }
 
-function logout() { sessionStorage.removeItem('admin_pass'); location.reload(); }
-
-function showApp() {
-  document.getElementById('loginScreen').style.display = 'none';
-  document.getElementById('appScreen').style.display = 'flex';
-  loadData();
+function keluar() {
+  sessionStorage.removeItem('p');
+  location.reload();
 }
 
-async function loadData() {
-  try {
-    const res = await fetch('/api/articles');
-    const json = await res.json();
-    if (!res.ok) return alert('Error Database D1: ' + (json.error || 'Tabel belum dibuat'));
-    data = json;
-    document.getElementById('countBadge').innerText = data.length + ' Data';
-    render();
-  } catch (e) {
-    alert('Gagal terhubung ke API.');
-  }
+function tampilDash() {
+  document.getElementById('loginBox').style.display = 'none';
+  document.getElementById('dashBox').style.display = 'block';
+  muat();
 }
 
-function render() {
-  const tb = document.getElementById('tbody');
-  const q = document.getElementById('q').value.toLowerCase();
-  tb.innerHTML = '';
-  const filtered = data.filter(d => d.title.toLowerCase().includes(q) || d.category.toLowerCase().includes(q));
-  if (filtered.length === 0) {
-    tb.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--sub)">Belum ada artikel di database. Klik "+ Artikel Baru".</td></tr>';
-    return;
-  }
-  filtered.forEach((d, i) => {
+async function muat() {
+  const r = await fetch('/api/articles');
+  const d = await r.json();
+  if (!r.ok) return alert('Error DB: ' + (d.error || 'Cek tabel D1'));
+  list = d;
+  document.getElementById('total').innerText = list.length + ' Artikel';
+  const tb = document.getElementById('tb');
+  tb.innerHTML = list.length ? '' : '<tr><td colspan="5" style="text-align:center;color:var(--sub)">Belum ada data.</td></tr>';
+  list.forEach((x, i) => {
     tb.innerHTML += `<tr>
-      <td style="color:var(--sub)">${i+1}</td>
-      <td style="font-weight:600">${d.title}</td>
-      <td><span style="background:var(--act-bg);color:var(--act-txt);padding:3px 8px;border-radius:6px;font-size:12px;font-weight:600">${d.category}</span></td>
-      <td style="color:var(--sub);font-size:13px">${d.date}</td>
+      <td>${i+1}</td><td><b>${x.title}</b></td><td>${x.category}</td><td>${x.date}</td>
       <td style="text-align:right">
-        <button class="btn-sm" onclick="edit(${d.id})">Edit</button>
-        <button class="btn-sm btn-del" onclick="del(${d.id})">Hapus</button>
-      </td>
-    </tr>`;
+        <button class="btn" style="padding:4px 8px" onclick="ubah(${x.id})">Edit</button>
+        <button class="btn" style="padding:4px 8px;color:#ef4444" onclick="hapus(${x.id})">Hapus</button>
+      </td></tr>`;
   });
 }
 
-function nav(el, title) {
-  document.querySelectorAll('.item').forEach(x => x.classList.remove('active'));
-  el.classList.add('active');
-  document.getElementById('pageTitle').innerText = title;
+function bukaForm() {
+  document.getElementById('eid').value = '';
+  document.getElementById('mTitle').innerText = 'Artikel Baru';
+  document.getElementById('ft').value = '';
+  document.getElementById('fb').value = '';
+  document.getElementById('mdl').style.display = 'flex';
 }
 
-function openForm() {
-  document.getElementById('editId').value = '';
-  document.getElementById('mTitle').innerText = 'Publikasikan Konten Baru';
-  document.getElementById('fTitle').value = '';
-  document.getElementById('fBody').value = '';
+function ubah(id) {
+  const x = list.find(a => a.id === id);
+  document.getElementById('eid').value = id;
+  document.getElementById('mTitle').innerText = 'Edit Artikel';
+  document.getElementById('ft').value = x.title;
+  document.getElementById('fc').value = x.category;
+  document.getElementById('fb').value = x.content;
+  document.getElementById('mdl').style.display = 'flex';
+}
+
+function tutupForm() { document.getElementById('mdl').style.display = 'none'; }
+
+async function simpan() {
+  const title = document.getElementById('ft').value.trim();
+  const category = document.getElementById('fc').value;
+  const content = document.getElementById('fb').value.trim();
+  const id = document.getElementById('eid').value;
+  if (!title || !content) return alert('Isi judul dan konten!');
+  document.getElementById('sBtn').innerText = 'Menyimpan...';
+  const r = await fetch('/api/articles', {
+    method: id ? 'PUT' : 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': pass },
+    body: JSON.stringify({ id: Number(id), title, category, content })
+  });
+  document.getElementById('sBtn').innerText = 'Simpan & Terbitkan';
+  if (r.status === 401) { alert('Password salah!'); return keluar(); }
+  if (r.ok) { tutupForm(); muat(); } else { alert('Gagal menyimpan!'); }
+}
+
+async function hapus(id) {
+  if (!confirm('Hapus artikel ini?')) return;
+  const r = await fetch('/api/articles?id=' + id, { method: 'DELETE', headers: { 'Authorization': pass } });
+  if (r.status === 401) { alert('Password salah!'); return keluar(); }
+  if (r.ok) muat();
+}
+</script>
+</body>
+</html>
