@@ -3,63 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin — Portal Media Informasi</title>
+<title>Admin — Portal Media</title>
 <style>
-:root { --hdr:#005b50; --bg:#f0f4f3; --card:#fff; --txt:#1e293b; --sub:#64748b; --brd:#e2e8f0; --acc:#00695c; --accl:#e0f2f1; }
-body.dark { --bg:#0f172a; --card:#1e293b; --txt:#f1f5f9; --sub:#94a3b8; --brd:#334155; --acc:#14b8a6; --accl:rgba(20,184,166,0.15); }
+:root { --hdr:#005b50; --bg:#f0f4f3; --card:#fff; --txt:#1e293b; --sub:#64748b; --brd:#e2e8f0; --accl:#e0f2f1; }
 * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
 body { background:var(--bg); color:var(--txt); min-height:100vh; }
 #loginBox { display:flex; align-items:center; justify-content:center; min-height:100vh; padding:16px; }
 .lcard { background:var(--card); border:1px solid var(--brd); border-radius:14px; padding:30px 26px; width:100%; max-width:360px; text-align:center; }
-.logo { width:42px; height:42px; border-radius:50%; background:var(--hdr); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; margin:0 auto 12px; border:2px solid #80cbc4; }
-input, select, textarea { width:100%; padding:10px 12px; margin:6px 0 12px; border-radius:8px; border:1px solid var(--brd); background:var(--bg); color:var(--txt); font-size:14px; outline:none; }
-.btn { padding:8px 14px; border-radius:8px; border:1px solid var(--brd); background:var(--card); color:var(--txt); font-weight:600; cursor:pointer; font-size:13px; text-decoration:none; display:inline-block; }
+.logo { width:42px; height:42px; border-radius:50%; background:var(--hdr); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; margin:0 auto 12px; }
+input, select, textarea { width:100%; padding:10px 12px; margin:6px 0 12px; border-radius:8px; border:1px solid var(--brd); background:var(--bg); font-size:14px; }
+.btn { padding:8px 14px; border-radius:8px; border:1px solid var(--brd); background:var(--card); font-weight:600; cursor:pointer; font-size:13px; text-decoration:none; display:inline-block; color:var(--txt); }
 .btn-t { background:var(--hdr); color:#fff; border-color:var(--hdr); }
 #dashBox { display:none; }
-header { background:var(--hdr); color:#fff; padding:14px 26px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
-.wrap { max-width:1100px; margin:24px auto; padding:0 18px; }
-.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
-.badge { background:var(--accl); color:var(--acc); padding:4px 11px; border-radius:99px; font-size:12px; font-weight:700; margin-left:8px; }
+header { background:var(--hdr); color:#fff; padding:14px 26px; display:flex; justify-content:space-between; align-items:center; }
+.wrap { max-width:1050px; margin:24px auto; padding:0 18px; }
+.bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
 .twrap { background:var(--card); border:1px solid var(--brd); border-radius:12px; overflow-x:auto; }
 table { width:100%; border-collapse:collapse; text-align:left; }
-th { padding:12px 15px; font-size:11px; color:var(--sub); background:var(--accl); text-transform:uppercase; }
-td { padding:12px 15px; border-bottom:1px solid var(--brd); font-size:14px; vertical-align:middle; }
-.thumb { width:48px; height:36px; object-fit:cover; border-radius:6px; background:var(--bg); display:flex; align-items:center; justify-content:center; font-size:10px; color:var(--sub); }
-.pill { background:var(--accl); color:var(--acc); padding:3px 8px; border-radius:6px; font-size:12px; font-weight:600; }
+th { padding:12px 15px; font-size:11px; color:var(--sub); background:var(--accl); }
+td { padding:12px 15px; border-bottom:1px solid var(--brd); font-size:14px; }
+.thumb { width:48px; height:36px; object-fit:cover; border-radius:6px; background:var(--bg); }
 .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); align-items:center; justify-content:center; padding:16px; z-index:50; }
-.mbox { background:var(--card); border:1px solid var(--brd); border-radius:12px; padding:22px; width:100%; max-width:480px; }
+.mbox { background:var(--card); border-radius:12px; padding:22px; width:100%; max-width:460px; }
 </style>
 </head>
 <body>
 
 <div id="loginBox">
-  <form class="lcard" onsubmit="event.preventDefault(); masuk();">
+  <div class="lcard">
     <div class="logo">PM</div>
     <h2 style="font-size:18px">Panel Administrator</h2>
     <p style="font-size:12px;color:var(--sub);margin:4px 0 14px">Portal Media Informasi</p>
-    <input type="password" id="pwd" placeholder="Masukkan kata sandi admin..." required>
-    <button type="submit" id="btnLogin" class="btn btn-t" style="width:100%;padding:10px">Masuk ke Dashboard</button>
-    <a href="/" style="display:block;margin-top:14px;font-size:12px;color:var(--sub);text-decoration:none">← Kembali ke Halaman Pembaca</a>
-  </form>
+    <input type="password" id="pwd" placeholder="Masukkan kata sandi..." onkeyup="if(event.key==='Enter')masuk()">
+    <button type="button" id="btnLogin" class="btn btn-t" style="width:100%;padding:10px" onclick="masuk()">Masuk ke Dashboard</button>
+    <a href="/" style="display:block;margin-top:14px;font-size:12px;color:var(--sub)">← Kembali ke Halaman Pembaca</a>
+  </div>
 </div>
 
 <div id="dashBox">
   <header>
-    <div style="display:flex;align-items:center;gap:10px">
-      <div class="logo" style="margin:0;width:34px;height:34px;font-size:13px">PM</div>
-      <div><h1 style="font-size:15px">ADMINISTRASI PORTAL MEDIA</h1><p style="font-size:11px;color:#b2dfdb">Kelola Publikasi & Berita</p></div>
-    </div>
-    <div style="display:flex;gap:8px">
-      <button class="btn" onclick="document.body.classList.toggle('dark')">🌙</button>
-      <a href="/" target="_blank" class="btn" style="background:#fff;color:#005b50">Lihat Client ↗</a>
-      <button class="btn" onclick="keluar()" style="background:#dc2626;color:#fff;border-color:#dc2626">Keluar</button>
+    <div style="font-weight:700">ADMINISTRASI PORTAL MEDIA</div>
+    <div>
+      <a href="/" target="_blank" class="btn" style="background:#fff;color:#005b50;margin-right:6px">Lihat Client ↗</a>
+      <button type="button" class="btn" onclick="keluar()" style="background:#dc2626;color:#fff;border-color:#dc2626">Keluar</button>
     </div>
   </header>
-
   <div class="wrap">
     <div class="bar">
-      <div><input type="text" id="q" onkeyup="render()" placeholder="🔍 Cari judul..." style="width:240px;margin:0;background:var(--card)"><span class="badge" id="total">0 Publikasi</span></div>
-      <button class="btn btn-t" onclick="bukaForm()">+ Tambah Publikasi</button>
+      <b id="total">0 Publikasi</b>
+      <button type="button" class="btn btn-t" onclick="bukaForm()">+ Tambah Publikasi</button>
     </div>
     <div class="twrap">
       <table>
@@ -79,8 +71,8 @@ td { padding:12px 15px; border-bottom:1px solid var(--brd); font-size:14px; vert
     <input type="url" id="fi" placeholder="URL Gambar (Opsional: https://...)">
     <textarea id="fb" rows="5" placeholder="Isi lengkap informasi..."></textarea>
     <div style="text-align:right">
-      <button class="btn" onclick="tutupForm()" style="margin-right:6px">Batal</button>
-      <button class="btn btn-t" id="sBtn" onclick="simpan()">Simpan & Terbitkan</button>
+      <button type="button" class="btn" onclick="tutupForm()" style="margin-right:6px">Batal</button>
+      <button type="button" class="btn btn-t" id="sBtn" onclick="simpan()">Simpan & Terbitkan</button>
     </div>
   </div>
 </div>
@@ -93,12 +85,19 @@ if (pass) tampilDash();
 async function masuk() {
   const v = document.getElementById('pwd').value.trim();
   const btn = document.getElementById('btnLogin');
-  if (!v) return;
+  if (!v) return alert('Ketik kata sandi terlebih dahulu!');
   btn.innerText = 'Memeriksa...';
-  const cek = await fetch('/api/articles', { method: 'DELETE', headers: { 'Authorization': v } });
-  btn.innerText = 'Masuk ke Dashboard';
-  if (cek.status === 401) return alert('Password salah!');
-  pass = v; sessionStorage.setItem('p', v); tampilDash();
+  try {
+    const cek = await fetch('/api/articles?id=0', { method: 'DELETE', headers: { 'Authorization': v } });
+    btn.innerText = 'Masuk ke Dashboard';
+    if (cek.status === 401) return alert('Kata sandi salah! (Bawaan: admin123)');
+    pass = v;
+    sessionStorage.setItem('p', v);
+    tampilDash();
+  } catch (err) {
+    btn.innerText = 'Masuk ke Dashboard';
+    alert('Gagal terhubung ke server: ' + err.message);
+  }
 }
 
 function keluar() { sessionStorage.removeItem('p'); location.reload(); }
@@ -107,64 +106,29 @@ function tampilDash() { document.getElementById('loginBox').style.display = 'non
 async function muat() {
   const r = await fetch('/api/articles');
   list = await r.json();
-  render();
-}
-
-function render() {
-  const q = document.getElementById('q').value.toLowerCase();
-  const filtered = list.filter(x => x.title.toLowerCase().includes(q) || x.category.toLowerCase().includes(q));
-  document.getElementById('total').innerText = filtered.length + ' Publikasi';
+  document.getElementById('total').innerText = list.length + ' Publikasi';
   const tb = document.getElementById('tb');
-  tb.innerHTML = filtered.length ? '' : '<tr><td colspan="6" style="text-align:center;color:var(--sub);padding:20px">Belum ada data.</td></tr>';
-  filtered.forEach((x, i) => {
-    const img = x.image ? `<img src="${x.image}" class="thumb">` : `<div class="thumb">No Img</div>`;
-    tb.innerHTML += `<tr>
-      <td>${i+1}</td><td>${img}</td><td><b>${x.title}</b></td><td><span class="pill">${x.category}</span></td><td>${x.date}</td>
-      <td style="text-align:right;white-space:nowrap">
-        <button class="btn" style="padding:4px 9px;font-size:12px" onclick="ubah(${x.id})">Edit</button>
-        <button class="btn" style="padding:4px 9px;font-size:12px;color:#dc2626;margin-left:4px" onclick="hapus(${x.id})">Hapus</button>
-      </td></tr>`;
+  tb.innerHTML = list.length ? '' : '<tr><td colspan="6" style="text-align:center;color:var(--sub)">Belum ada data.</td></tr>';
+  list.forEach((x, i) => {
+    const img = x.image ? `<img src="${x.image}" class="thumb">` : '-';
+    tb.innerHTML += `<tr><td>${i+1}</td><td>${img}</td><td><b>${x.title}</b></td><td>${x.category}</td><td>${x.date}</td><td style="text-align:right"><button class="btn" style="padding:4px 8px" onclick="ubah(${x.id})">Edit</button> <button class="btn" style="padding:4px 8px;color:#dc2626" onclick="hapus(${x.id})">Hapus</button></td></tr>`;
   });
 }
 
-function bukaForm() {
-  document.getElementById('eid').value = ''; document.getElementById('mTitle').innerText = 'Publikasi Baru';
-  document.getElementById('ft').value = ''; document.getElementById('fi').value = ''; document.getElementById('fb').value = '';
-  document.getElementById('mdl').style.display = 'flex';
-}
-
-function ubah(id) {
-  const x = list.find(a => a.id === id);
-  document.getElementById('eid').value = id; document.getElementById('mTitle').innerText = 'Edit Publikasi';
-  document.getElementById('ft').value = x.title; document.getElementById('fc').value = x.category;
-  document.getElementById('fi').value = x.image || ''; document.getElementById('fb').value = x.content;
-  document.getElementById('mdl').style.display = 'flex';
-}
-
-function tutupForm() { document.getElementById('mdl').style.display = 'none'; }
+function bukaForm() { document.getElementById('eid').value=''; document.getElementById('mTitle').innerText='Publikasi Baru'; document.getElementById('ft').value=''; document.getElementById('fi').value=''; document.getElementById('fb').value=''; document.getElementById('mdl').style.display='flex'; }
+function ubah(id) { const x = list.find(a => a.id === id); document.getElementById('eid').value=id; document.getElementById('mTitle').innerText='Edit Publikasi'; document.getElementById('ft').value=x.title; document.getElementById('fc').value=x.category; document.getElementById('fi').value=x.image||''; document.getElementById('fb').value=x.content; document.getElementById('mdl').style.display='flex'; }
+function tutupForm() { document.getElementById('mdl').style.display='none'; }
 
 async function simpan() {
-  const title = document.getElementById('ft').value.trim();
-  const category = document.getElementById('fc').value;
-  const image = document.getElementById('fi').value.trim();
-  const content = document.getElementById('fb').value.trim();
-  const id = document.getElementById('eid').value;
+  const title = document.getElementById('ft').value.trim(), category = document.getElementById('fc').value, image = document.getElementById('fi').value.trim(), content = document.getElementById('fb').value.trim(), id = document.getElementById('eid').value;
   if (!title || !content) return alert('Judul dan isi wajib diisi!');
   document.getElementById('sBtn').innerText = 'Menyimpan...';
-  const r = await fetch('/api/articles', {
-    method: id ? 'PUT' : 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': pass },
-    body: JSON.stringify({ id: Number(id), title, category, image, content })
-  });
+  const r = await fetch('/api/articles', { method: id ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': pass }, body: JSON.stringify({ id: Number(id), title, category, image, content }) });
   document.getElementById('sBtn').innerText = 'Simpan & Terbitkan';
-  if (r.ok) { tutupForm(); muat(); } else { alert('Gagal menyimpan!'); }
+  if (r.ok) { tutupForm(); muat(); } else { alert('Gagal menyimpan! Cek kolom image di D1.'); }
 }
 
-async function hapus(id) {
-  if (!confirm('Hapus publikasi ini?')) return;
-  const r = await fetch('/api/articles?id=' + id, { method: 'DELETE', headers: { 'Authorization': pass } });
-  if (r.ok) muat();
-}
+async function hapus(id) { if (!confirm('Hapus publikasi ini?')) return; const r = await fetch('/api/articles?id=' + id, { method: 'DELETE', headers: { 'Authorization': pass } }); if (r.ok) muat(); }
 </script>
 </body>
 </html>
