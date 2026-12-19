@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portal Media Informasi</title>
+<title>Portal Media Informasaun</title>
 <style>
 :root {
   --header-bg: #005b50;
@@ -87,12 +87,12 @@ header { background: var(--header-bg); color: #fff; padding: 12px 24px; display:
   <div class="brand">
     <div class="logo">PM</div>
     <div>
-      <h1>PORTAL MEDIA INFORMASI</h1>
-      <p>Publikasi, Berita & Pengumuman Resmi</p>
+      <h1>PORTAL MEDIA INFORMASAUN</h1>
+      <p>Publikasaun, Informasaun & Avizu Ofisial</p>
     </div>
   </div>
   <div class="controls">
-    <button class="ctrl-btn" onclick="document.body.classList.toggle('dark')" title="Mode Gelap">🌙</button>
+    <button class="ctrl-btn" onclick="document.body.classList.toggle('dark')" title="Mode Nakukun">🌙</button>
     <button class="ctrl-btn" onclick="changeFont(-1)">A-</button>
     <button class="ctrl-btn" onclick="changeFont(1)">A+</button>
     <a href="/admin" class="ctrl-btn" style="background:#fff;color:#005b50">Panel Admin</a>
@@ -109,10 +109,10 @@ header { background: var(--header-bg); color: #fff; padding: 12px 24px; display:
         <button class="tab" id="tabFav" onclick="setTab('fav')">Favorit (<span id="favCount">0</span>)</button>
         <button class="tab" id="tabRec" onclick="setTab('rec')">Terbaru</button>
       </div>
-      <div style="font-size:11px;color:var(--text-sub)" id="totalInfo">0 publikasi</div>
+      <div style="font-size:11px;color:var(--text-sub)" id="totalInfo">0 publikasaun</div>
     </div>
     <div class="list-header">
-      <span>DAFTAR INFORMASI</span>
+      <span>LISTA INFORMASAUN</span>
       <span id="badgeTotal">0</span>
     </div>
     <div class="item-list" id="itemList"></div>
@@ -121,7 +121,7 @@ header { background: var(--header-bg); color: #fff; padding: 12px 24px; display:
   <!-- AREA BACA KANAN -->
   <main class="reader">
     <div class="reader-inner" id="readerArea">
-      <p style="color:var(--text-sub);text-align:center;margin-top:60px">Memuat informasi dari database...</p>
+      <p style="color:var(--text-sub);text-align:center;margin-top:60px">Prosesa informasaun husi database...</p>
     </div>
   </main>
 </div>
@@ -230,15 +230,15 @@ function renderReader() {
     <div class="art-tools">
       <span>Diterbitkan pada ${art.date}</span>
       <div class="tool-icons">
-        <button onclick="toggleFav(event, ${art.id})" title="Simpan Favorit">${isFav ? '★' : '☆'}</button>
-        <button onclick="copyText()" title="Salin Teks">📋</button>
-        <button onclick="window.print()" title="Cetak Halaman">🖨️</button>
+        <button onclick="toggleFav(event, ${art.id})" title="Rai Favoritu">${isFav ? '★' : '☆'}</button>
+        <button onclick="copyText()" title="Kopia Testu">📋</button>
+        <button onclick="window.print()" title="Imprimi Pajina">🖨️</button>
       </div>
     </div>
     ${imgHtml}
     <div class="art-body" id="artBodyText" style="font-size:${fontSize}px">${art.content}</div>
     <div class="highlight-box">
-      <strong>Catatan Publikasi:</strong> Informasi ini diterbitkan secara resmi melalui Portal Media Informasi dan dapat dibagikan untuk kepentingan publik.
+      <strong>Nota Publikasaun:</strong> Informasi ini diterbitkan secara resmi melalui Portal Media Informasi dan dapat dibagikan untuk kepentingan publik.
     </div>`;
 }
 
